@@ -6,8 +6,10 @@ Nachkommastellen, die Bänder fangen die Rundung."""
 
 from functools import lru_cache
 
+import numpy as np
 import pytest
 
+import bvt_algorithm as A
 import bvt_constants as C
 import bvt_evaluation as ev
 
@@ -376,6 +378,38 @@ def test_equidistant_start_brings_the_consensus_back_but_the_random_start_does_n
 
 
 # --- E4: Verbünde ------------------------------------------------------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("n, consensus_at, two_camps_at", [
+    (100, (0.1775, 0.19, 0.1925, 0.2275), (0.18, 0.1875, 0.195, 0.225)),
+    (200, (0.16, 0.2275), (0.1775, 0.225)),
+    (500, (0.17, 0.21), (0.1775, 0.2075)),
+])
+def test_the_place_where_the_consensus_comes_back_depends_on_the_number_of_agents(n, consensus_at, two_camps_at):
+    # README, Abschnitt "Befunde": Stellen je Betriebszahl (gleichabständiger Start, vollständiger Graph)
+    a, x0 = A.complete_matrix(n), np.linspace(0.0, 1.0, n)
+    for eps in consensus_at:
+        assert A.camps(A.run(a, x0, eps, C.TOL, C.MAX_STEPS)["x"], C.BIG_SHARE)[1] >= C.CONSENSUS_SHARE, eps
+    for eps in two_camps_at:
+        big, largest = A.camps(A.run(a, x0, eps, C.TOL, C.MAX_STEPS)["x"], C.BIG_SHARE)[:2]
+        assert big == 2 and largest < C.CONSENSUS_SHARE, eps
+
+
+def test_sparse_networks_at_a_small_radius_are_mostly_single_agents():
+    # README: bei ε = 0,10 sind 55 bis 86 % der Gruppen einzelne Betriebe und 40 bis 84 % der Betriebe Splitter (Median über die festen Netze)
+    single, splinter = [], []
+    for typ in C.GENERATED_TYPES:
+        one, rest = [], []
+        for seed in SW:
+            a, labels, _, _ = ev.build_net(typ, N, CC, seed)
+            x = A.run(a, A.initial_opinions(C.M_RANDOM, len(a), ev._rng(seed, 5), labels), 0.1, C.TOL, C.MAX_STEPS)["x"]
+            sizes = A.group_sizes(x)
+            one.append(sum(1 for s in sizes if s == 1) / len(sizes))
+            rest.append(A.camps(x, C.BIG_SHARE)[2] / len(a))
+        single.append(float(np.median(one)))
+        splinter.append(float(np.median(rest)))
+    assert min(single) == pytest.approx(0.55, abs=0.03) and max(single) == pytest.approx(0.86, abs=0.03)
+    assert min(splinter) == pytest.approx(0.40, abs=0.03) and max(splinter) == pytest.approx(0.84, abs=0.03)
 
 
 def test_communities_hold_camps_only_with_very_few_cross_edges_or_an_aligned_start():

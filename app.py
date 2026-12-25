@@ -90,7 +90,7 @@ st.markdown(
     """
 **Elftes Stück** der Reihe „Netzwerkanalyse“ und drittes des **Anpassungs-Arms**: wie in [Stück 9](https://sebastianhanisch-meinungsbildung-demo.streamlit.app/) mitteln die Betriebe ihre Einschätzung, aber **nur mit Partnern, deren Einschätzung nicht zu weit von der eigenen liegt**. Jeder Betrieb schätzt eine Zahl zwischen 0 und 1 (zum Beispiel „wie lange dauert die Umstellung auf das neue Verfahren“) und hört nur auf Partner innerhalb seines **Vertrauensradius ε** (Hegselmann–Krause). Damit ist der Konsens nicht mehr sicher: je nach Radius bleiben ein, zwei oder viele **Lager** übrig.
 
-Die Kernfrage: **Wie viele Lager bleiben, und was ändert das Netz?** Der Hook: im **vollständigen Graphen** (jeder kennt jeden) ist die Zahl der Lager im Median über zufällige Starts eine Treppe in ε, mit Konsens bei ε = 0,25 in etwa 80 bis 90 % der Läufe; im **dünnen Netz** zerfällt die Meinung dagegen bei kleinem Radius (ε = 0,10) in fast nur gestrandete **Splitter**, ab ε ≈ 0,2 in einen großen Block und viele **Splitter**, und der Konsens braucht einen viel größeren Radius. Zwei Vermutungen gelten nur eingeschränkt: die **Reihenfolge** der Meinungen bleibt nur im vollständigen Graphen erhalten, und dass der **Konsens bei sinkendem Radius zurückkehrt** (Lorenz 2006), zeigt sich im Beispiel mit gleichabständigem Start und 400 Betrieben; bei zufälligem Start steigt der Anteil der Läufe mit Konsens im Ganzen mit ε. Alle Ergebnisse sind **Modellbefunde**, keine Aussagen über die Wirklichkeit; „Polarisierung“ ist hier ein Modellbegriff.
+Die Kernfrage: **Wie viele Lager bleiben, und was ändert das Netz?** Der Hook: im **vollständigen Graphen** (jeder kennt jeden) ist die Zahl der Lager im Median über zufällige Starts eine Treppe in ε, mit Konsens bei ε = 0,25 in etwa 80 bis 90 % der Läufe; im **dünnen Netz** zerfällt die Meinung dagegen bei kleinem Radius (ε = 0,10) in viele Gruppen, die meisten davon einzelne gestrandete Betriebe (**Splitter**), ab ε ≈ 0,2 steht in fünf der sechs Netztypen ein großer Block neben Splittern (im Gitter bei 0,20 und 0,25 noch zwei Lager), und der Konsens braucht einen viel größeren Radius. Zwei Vermutungen gelten nur eingeschränkt: die **Reihenfolge** der Meinungen bleibt nur im vollständigen Graphen erhalten, und dass der **Konsens bei sinkendem Radius zurückkehrt** (Lorenz 2006, dort für ein Grenzmodell mit unendlich vielen Betrieben bei ε etwa 0,15 bis 0,17), zeigt sich hier im Beispiel mit gleichabständigem Start und 400 Betrieben bei ε = 0,19, also außerhalb dieses Bereichs; bei zufälligem Start steigt der Anteil der Läufe mit Konsens im Ganzen mit ε. Alle Ergebnisse sind **Modellbefunde**, keine Aussagen über die Wirklichkeit; „Polarisierung“ ist hier ein Modellbegriff.
 
 Weiter unten: vier Experimente (**🔬**), der Abschnitt **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
@@ -246,13 +246,13 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Eine Dimension** | Die Meinung ist eine Zahl zwischen 0 und 1. Mit mehreren Dimensionen (mehrere Fragen) entstehen andere Lager, und der Abstand ist anders definiert. | – |
-| **Gleicher Vertrauensradius für alle** | Betriebe mit verschiedenem Radius (offene und verschlossene) verändern die Lager. | – |
-| **Synchrone Schritte, gleiche Gewichte** | Alle Betriebe mitteln gleichzeitig und gewichten jeden Vertrauten gleich. Mit asynchronen Schritten oder ungleichen Gewichten ändert sich der Verlauf. | – |
+| **Eine Dimension** | Die Meinung ist eine Zahl zwischen 0 und 1. Mit mehreren Dimensionen (mehrere Fragen) ist der Abstand anders definiert, und es können andere Lager entstehen. | – |
+| **Gleicher Vertrauensradius für alle** | Betriebe mit verschiedenem Radius (offene und verschlossene) können die Lager verändern. | – |
+| **Synchrone Schritte, gleiche Gewichte** | Alle Betriebe mitteln gleichzeitig und gewichten jeden Vertrauten gleich. Mit asynchronen Schritten oder ungleichen Gewichten kann sich der Verlauf ändern. | – |
 | **Festes Netz** | Das Netz ändert sich nicht mit den Meinungen. Wer sich nach Gleichgesinnten umsieht oder Kontakte abbricht, verändert die Struktur. | Stück 12 (Standortwahl) |
 | **Lagerzählung hängt an Schwellen** | Ein Lager hat mindestens 5 % der Betriebe, Konsens heißt 99 %, zwei Meinungen gehören zusammen, wenn sie sich um weniger als 10⁻⁶ unterscheiden. Andere Schwellen zählen anders. | – |
 | **Stichproben** | Mediane über vier feste Netze in der App (acht in der README); die Streuung zwischen den Netzen ist nicht ausgewiesen. Experiment 3 hängt an der Netzgröße und am Raster. | – |
-| **Modellbefund** | Die Demo zeigt Verhalten im Modell, nicht die Wirkung in der Wirklichkeit. Ob der Kontakt mit anderen Meinungen echte Polarisierung verstärkt oder mildert, ist empirisch umstritten (Bail u. a. 2018); wie weit Meinungsmodelle echte Daten treffen, ist offen (Flache u. a. 2017). | – |
+| **Modellbefund** | Die Demo zeigt Verhalten im Modell, nicht die Wirkung in der Wirklichkeit. Flache u. a. (2017) bemängeln, dass den vielen theoretischen Studien zu solchen Modellen wenig empirische Arbeit gegenübersteht. | – |
 """
 )
 
@@ -269,7 +269,7 @@ $$N_i(t) = \{\, j : j = i \ \text{oder}\ A_{ij} = 1,\ |x_j(t) - x_i(t)| \le \var
 
 $$x_i(t+1) = \frac{1}{|N_i(t)|} \sum_{j \in N_i(t)} x_j(t)$$
 
-**Stillstand.** Das Netz steht still, wenn $x(t+1) = x(t)$ gilt. Dann haben alle Betriebe, die einander vertrauen, dieselbe Meinung; die Gruppen gleicher Meinung heißen Lager.
+**Stillstand.** Das Netz steht still, wenn $x(t+1) = x(t)$ gilt. Dann haben alle Betriebe, die einander vertrauen, dieselbe Meinung; die Gruppen gleicher Meinung heißen Lager. Gerechnet wird, bis sich kein Wert mehr um $10^{-12}$ oder mehr ändert. Dass die Meinungen gegen einen Endzustand konvergieren, folgt für jedes ungerichtete Netz aus dem Stabilisierungssatz von Lorenz (2005); im vollständigen Graphen ist er nach endlich vielen Schritten erreicht (Hegselmann und Krause 2002).
 
 **Brücke zu Stück 9.** Ist $\varepsilon$ größer als die Spanne der Anfangsmeinungen, vertraut jeder allen Partnern, und die Iteration ist die Mittelung mit der Matrix $\tilde D^{-1}\tilde A$ mit $\tilde A = A + I$. Der Endwert ist
 
@@ -279,9 +279,9 @@ $$x_\infty = \frac{\sum_i (d_i + 1)\, x_i(0)}{\sum_i (d_i + 1)}$$
 
 **Literatur.**
 - Hegselmann, R., Krause, U. (2002): *Opinion Dynamics and Bounded Confidence: Models, Analysis and Simulation.* Journal of Artificial Societies and Social Simulation 5(3).
+- Lorenz, J. (2005): *A Stabilization Theorem for Dynamics of Continuous Opinions.* Physica A 355(1), 217–223 (arXiv:0708.2981).
 - Lorenz, J. (2006): *Consensus Strikes Back in the Hegselmann-Krause Model of Continuous Opinion Dynamics Under Bounded Confidence.* Journal of Artificial Societies and Social Simulation 9(1), 8.
 - Blondel, V. D., Hendrickx, J. M., Tsitsiklis, J. N. (2009): *On Krause's Multi-Agent Consensus Model With State-Dependent Connectivity.* IEEE Transactions on Automatic Control 54(11), 2586–2597.
-- Bail, C. A. u. a. (2018): *Exposure to opposing views on social media can increase political polarization.* Proceedings of the National Academy of Sciences 115(37), 9216–9221.
 - Flache, A. u. a. (2017): *Models of Social Influence: Towards the Next Frontiers.* Journal of Artificial Societies and Social Simulation 20(4).
         """
     )

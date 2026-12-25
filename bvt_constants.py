@@ -75,7 +75,7 @@ PRESETS = {
 PRESET_HELP = {
     "Vollständiger Graph: die Treppe (Voreinstellung)": "Jeder kennt jeden, zufällige Meinungen und Vertrauensradius 20 %: es bleiben zwei Lager (die Treppe: kleiner Radius, viele Lager; bei etwa 25 % meist ein Konsens).",
     "Dünnes Netz: ein Block und viele Splitter": "Im dünnen Zufallsnetz mit Vertrauensradius 25 % bleibt ein großer Block, der Rest sind gestrandete Einzelne, die niemand im Vertrauensradius erreicht.",
-    "Gleichabständig: der Konsens kehrt zurück": "Gleich weit verteilte Meinungen im vollständigen Graphen: bei 19 % gibt es Konsens, obwohl bei 20 % zwei Lager bleiben (Lorenz 2006).",
+    "Gleichabständig: der Konsens kehrt zurück": "Gleich weit verteilte Meinungen im vollständigen Graphen: bei 19 % gibt es Konsens, obwohl bei 20 % zwei Lager bleiben (der Konsens kehrt zurück, ein Phänomen, das Lorenz 2006 beschreibt; die Stelle hängt an der Betriebszahl).",
     "Zwei Lager bleiben": "Zwei Lager mit Abstand 0,5 und Vertrauensradius 30 %: sie erreichen einander nie.",
     "Verbünde halten Lager": "Die sechs Verbünde beginnen bei verschiedenen Meinungen: bei Vertrauensradius 10 % bleibt jeder Verbund sein eigenes Lager.",
     "Reihenfolge kehrt sich um": "Im Netz (anders als im vollständigen Graphen) überholen Betriebe einander: die Reihenfolge der Meinungen kehrt sich um.",
