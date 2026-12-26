@@ -96,6 +96,17 @@ Weiter unten: vier Experimente (**🔬**), der Abschnitt **🚧 Wo die Annahmen 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/meinungslager-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Mehrere Betriebe schätzen dieselbe Zahl und passen ihre Schätzung in Runden an: Jeder bildet den Durchschnitt aus seiner eigenen Schätzung und denen seiner Partner. Er hört aber nur auf Schätzungen, die nicht zu weit von seiner eigenen entfernt liegen. Wie weit er zuhört, heißt **Vertrauensradius**. Ist er klein, können Gruppen entstehen, die einander nicht mehr erreichen: sogenannte Lager. Kennt nicht jeder jeden, bleiben bei kleinem Radius außerdem oft einzelne Betriebe zurück, die niemand erreicht. Die Demo zeigt, wie viele Lager bei welchem Radius und in welchem Netz bleiben. Alle Zahlen sind erfunden, die Ergebnisse gelten nur im Modell.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/meinungslager-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert begrenztes Vertrauen", expanded=True):
     st.markdown(
         """
@@ -259,6 +270,26 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/meinungslager-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein Netz (oder der vollständige Graph), die Anfangsmeinungen $x_i(0)$ zwischen 0 und 1 und der Vertrauensradius $\varepsilon$. Gesucht ist, was nach wiederholtem Mitteln übrig bleibt: wie viele Lager, wie groß das größte ist und wie viele Splitter es gibt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $i$, $j$ | Betriebe |
+| $x_i(t)$ | Meinung von Betrieb $i$ nach $t$ Schritten |
+| $\varepsilon$ | Vertrauensradius: größter Abstand, bei dem ein Betrieb noch auf einen Partner hört |
+| $A_{ij}$ | Nachbarschaftsmatrix: 1, wenn $i$ und $j$ Partner sind, sonst 0 |
+| $N_i(t)$ | Betriebe, auf die Betrieb $i$ in Schritt $t$ hört (er selbst gehört dazu) |
+| $|N_i(t)|$ | Zahl dieser Betriebe |
+| $d_i$ | Zahl der Partner von Betrieb $i$ |
+| $x_\infty$ | gemeinsamer Endwert, wenn $\varepsilon$ größer als die Spanne der Anfangsmeinungen ist |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/meinungslager-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Vertraute.** Mit der Nachbarschaftsmatrix $A$ und dem Vertrauensradius $\varepsilon$ ist die Menge der Betriebe, auf die Betrieb $i$ hört,
